@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RED MODE | EDC & Setup</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Inter:wght@400;900&display=swap" rel="stylesheet">
+    <style>
+        /* --- CONFIGURAÇÕES VISUAIS (ATMOSFERA TECH) --- */
+        :root {
+            --neon-red: #ff0000;
+            --dark-overlay: rgba(0, 0, 0, 0.85); /* Escurece a imagem de fundo */
+            --tech-gray: #1a1a1a;
+            --hacker-green: #00ff41; /* Pequenos detalhes de "sistema online" */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #050505;
+            color: #e0e0e0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            /* IMAGEM DE FUNDO TECH FIXA */
+            background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Máscara escura para ler o texto sobre a imagem */
+        .overlay-global {
+            background: var(--dark-overlay);
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        h1, h2, h3, .btn-action, .tech-term {
+            font-family: 'Chakra Petch', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* --- ANIMAÇÕES DE URGÊNCIA (PISCA RÁPIDO) --- */
+        @keyframes pisca-frenetico {
+            0% { opacity: 1; }
+            40% { opacity: 0.2; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes border-flash {
+            0% { border-color: var(--neon-red); box-shadow: 0 0 5px var(--neon-red); }
+            50% { border-color: transparent; }
+            100% { border-color: var(--neon-red); box-shadow: 0 0 10px var(--neon-red); }
+        }
+
+        .efeito-pisca { animation: pisca-frenetico 0.6s infinite; }
+        .borda-pisca { border: 2px solid var(--neon-red); animation: border-flash 0.4s infinite; }
+
+        /* --- BARRA SUPERIOR (SYSTEM STATUS) --- */
+        .system-bar {
+            background: rgba(255, 0, 0, 0.9);
+            color: #fff;
+            padding: 8px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            letter-spacing: 1px;
+        }
+
+        /* --- HERO SECTION --- */
+        header {
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,0,0,0.3);
+            backdrop-filter: blur(5px); /* Efeito vidro */
+        }
+
+        h1 {
+            font-size: 3rem;
+            line-height: 0.9;
+            margin: 20px 0;
+            font-weight: 900;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+
+        .highlight-red { color: var(--neon-red); }
+        
+        .sub-hero {
+            font-size: 1rem;
+            color: #ccc;
+            margin-bottom: 30px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 500;
+        }
+
+        .tech-term {
+            color: #fff;
+            background: #333;
+            padding: 2px 6px;
+            font-size: 0.8rem;
+            border-radius: 3px;
+            border: 1px solid #555;
+        }
+
+        /* --- O BOTÃO (DESIGN MANTIDO) --- */
+        .btn-action {
+            background-color: var(--neon-red);
+            color: white;
+            padding: 20px 35px;
+            font-size: 1.2rem;
+            font-weight: 900;
+            text-decoration: none;
+            display: inline-block;
+            border-radius: 0;
+            /* O CORTE POLIGONAL AGRESSIVO */
+            clip-path: polygon(15% 0, 100% 0, 100% 75%, 85% 100%, 0 100%, 0 25%);
+            transition: 0.1s;
+            box-shadow: 5px 5px 0px rgba(255,255,255,0.8);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .btn-action:active {
+            transform: translate(3px, 3px);
+            box-shadow: 0px 0px 0px #fff;
+        }
+
+        /* --- VITRINE (GRID) --- */
+        .products {
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Quadrado vermelho ao lado do título */
+        .section-title::before {
+            content: '';
+            display: block;
+            width: 15px;
+            height: 15px;
+            background: var(--neon-red);
+        }
+
+        .card {
+            background: rgba(30, 30, 30, 0.9); /* Semi-transparente */
+            border: 1px solid #444;
+            margin-bottom: 25px;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .card-img {
+            background: #fff; /* Contraste máximo */
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border-bottom: 3px solid var(--neon-red);
+        }
+        
+        .card-img img { max-width: 75%; max-height: 85%; }
+
+        .tag-pisca {
+            position: absolute;
+            top: 10px; right: 10px;
+            background: var(--neon-red);
+            color: white;
+            padding: 5px 8px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            font-family: 'Chakra Petch', sans-serif;
+            z-index: 10;
+        }
+
+        .card-body { padding: 20px; }
+        
+        .card h3 { font-size: 1.3rem; margin-bottom: 5px; }
+        
+        .specs {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        
+        .spec-tag {
+            font-size: 0.7rem;
+            border: 1px solid #555;
+            padding: 3px 6px;
+            color: #aaa;
+            text-transform: uppercase;
+        }
+
+        .price-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-top: 15px;
+        }
+
+        .price-new { font-size: 1.8rem; font-weight: 800; color: #fff; line-height: 1; }
+        .price-old { font-size: 0.9rem; text-decoration: line-through; color: #666; }
+
+        /* --- O ÁLIBI (CURSO PACK) --- */
+        .pack-section {
+            background: #e0e0e0; /* Fundo claro = documento oficial */
+            color: #000;
+            padding: 40px 20px;
+            position: relative;
+            /* Corte diagonal no topo */
+            clip-path: polygon(0 5%, 100% 0, 100% 100%, 0 100%);
+            margin-top: -20px; 
+            padding-top: 60px;
+        }
+
+        .folder-tab {
+            background: #000;
+            color: #fff;
+            padding: 5px 15px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #777;
+            background: #000;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="overlay-global">
+        
+        <!-- SYSTEM BAR (TOPO) -->
+        <div class="system-bar">
+            <span>Server: LOCAL_BRAGAÇA</span>
+            <span class="efeito-pisca">⚡ ENTREGO NA SUA PORTA</span>
+        </div>
+
+        <!-- HERO SECTION -->
+        <header>
+            <div style="font-size: 0.8rem; color: var(--neon-red); font-weight: bold; letter-spacing: 2px; margin-bottom: 10px;">
+                // INICIANDO SISTEMA...
+            </div>
+
+            <h1>MONTE SEU <br><span class="highlight-red">EDC</span></h1>
+            
+            <p class="sub-hero">
+                Chega de improviso. Dê um upgrade no seu <span class="tech-term">SETUP</span> com equipamentos que pagam o investimento.
+                <br><br>
+                <span style="color: #fff; font-size: 0.9rem;">Invista em você! Independência financeira começa com um ⬇️.</span>
+            </p>
+
+            <a href="#drop" class="btn-action">ACESSAR ESTOQUE</a>
+            
+            <br>
+            <small style="color: #666;">*Disponibilidade verificada há 2min</small>
+        </header>
+
+        <!-- VITRINE (DROP DE PRODUTOS) -->
+        <section id="drop" class="products">
+            <h2 class="section-title">DROPANDO</h2>
+
+            <!-- ITEM 1 -->
+            <div class="card borda-pisca"> <!-- Borda piscando no item principal -->
+                <div class="card-img">
+                    <div class="tag-pisca efeito-pisca">⚠️ RESTAM 1</div>
+                    <img src="https://images.unsplash.com/photo-1544117519-31a4b719223d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Smartwatch">
+                </div>
+                <div class="card-body">
+                    <h3>Notebook [Operator]</h3>
+                    <div class="specs">
+                        <span class="spec-tag">15,6</span>
+                        <span class="spec-tag">13° GERAÇÃO</span>
+                    </div>
+                    <p style="font-size: 0.85rem; color: #ccc; margin: 10px 0;">
+                        Notebook Gamer Acer Nitro V ANV15-51-57WS Intel® Core" i5-13420H 512SSD 8GB Nvidia@ GeForce®
+RTX 3050 GDDR6 Linux Gutta - Essencial pro seu <span class="tech-term">EDC</span>.
+                    </p>
+                    <div class="price-area">
+                        <div>
+                            <div class="price-old">R$ 4.359,00</div>
+                            <div class="price-new">24x R$ 259,00 / 12x R$ 459,00</div>
+                        </div>
+                        <button class="btn-action" style="padding: 10px 20px; font-size: 0.9rem; margin:0; box-shadow: none;">PEGAR</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ITEM 2 -->
+            <div class="card">
+                <div class="card-img">
+                    <div class="tag-pisca">MAIS VENDIDO</div>
+                    <img src="https://images.unsplash.com/photo-1610416960011-57de6134a625?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Fones">
+                </div>
+                <div class="card-body">
+                    <h3>Fone [Ghost Mode]</h3>
+                    <div class="specs">
+                        <span class="spec-tag">GRAVES+</span>
+                        <span class="spec-tag">RGB</span>
+                    </div>
+                    <p style="font-size: 0.85rem; color: #ccc; margin: 10px 0;">
+                        Mini caixa portátil com imã e bateria usb-c.
+                    </p>
+                    <div class="price-area">
+                        <div>
+                            <div class="price-old">R$ 130,00</div>
+                            <div class="price-new">R$ 98,00</div>
+                        </div>
+                        <button class="btn-action" style="padding: 10px 20px; font-size: 0.9rem; margin:0; box-shadow: none;">PEGAR</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DO CURSO (PACK DE CONHECIMENTO) -->
+        <section class="pack-section">
+            <div class="folder-tab">📂 ARQUIVO: BÔNUS</div>
+            
+            <h2 style="font-size: 1.8rem; margin-bottom: 15px;">PACK DE <span style="color: var(--neon-red)">PRODUTIVIDADE</span></h2>
+            
+            <p style="font-weight: 700; font-size: 1.1rem; margin-bottom: 10px;">
+                "Chegue no trabalho com seu próprio headset."
+            </p>
+            
+            <p style="line-height: 1.6; margin-bottom: 20px;">
+                Não é gasto, é ferramenta. Ao adquirir qualquer item do <strong>DROP</strong> de hoje, você libera o acesso ao Treinamento Digital + Certificado.
+            </p>
+
+            <ul style="list-style: none; margin-bottom: 20px;">
+                <li style="margin-bottom: 8px;">✅ Como montar um Setup barato</li>
+                <li style="margin-bottom: 8px;">✅ Apps de gestão de tempo</li>
+                <li style="margin-bottom: 8px;">✅ Certificado com seu nome</li>
+            </ul>
+
+            <div style="border: 2px dashed #000; padding: 10px; text-align: center; font-weight: bold; font-family: 'Chakra Petch';">
+                STATUS: INCLUSO NO PEDIDO
+            </div>
+        </section>
+
+        <footer>
+            <h3 style="color: #fff;">LOJA RED MODE</h3>
+            <p>Bragança Paulista.Socorro.Pinhalzinho.</p>
+            <br>
+            <p style="opacity: 0.5; font-size: 0.7rem;">&copy; 2025 RED MODE. All systems operational.</p>
+        </footer>
+
+    </div> <!-- Fim do Overlay -->
+
+</body>
+</html>
